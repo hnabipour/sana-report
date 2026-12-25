@@ -50,18 +50,15 @@ impl SanaReportService {
         &self,
         from: &str,
         to: &str,
-        local_file_path: &str
+        local_file_path: &str,
     ) -> Result<(), Box<dyn std::error::Error>> {
         let kyc_list = self.find_kyc_between_date(from, to).await?;
         let mut workbook = Workbook::new();
-
         let worksheet = workbook.add_worksheet();
         let worksheet_name = format!("{0}_{1}", from, to);
         worksheet.set_name(worksheet_name)?;
-
         fill_header(worksheet).await?;
         fill_rows(worksheet, kyc_list).await?;
-
         worksheet.autofit();
         workbook.save(local_file_path)?;
         Ok(())
@@ -88,7 +85,7 @@ async fn fill_header(worksheet: &mut Worksheet) -> Result<(), XlsxError> {
 }
 
 async fn fill_rows(worksheet: &mut Worksheet, kyc_list: Vec<Kyc>) -> Result<(), XlsxError> {
-    let none_string = String::from("none");
+    let none_string = String::from("NULL");
     for (row_idx, kyc) in kyc_list.iter().enumerate() {
         let row = (row_idx + 1) as u32;
         worksheet.write(row, 0, kyc.user_id)?;
