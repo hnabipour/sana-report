@@ -4,8 +4,8 @@ services:
     container_name: sana-report
     environment:
       - SERVER_ADDRESS=0.0.0.0:9090
-      - DATABASE_URL=postgresql://admin:password@192.168.123.235:5000/sana_api
-      - S3_ENDPOINT_URL=http://192.168.123.235:9000
+      - DATABASE_URL=postgresql://admin:password@10.4.4.68:5000/sana_api
+      - S3_ENDPOINT_URL=http://10.4.4.68:9000
       - S3_ACCESS_KEY_ID=admin
       - S3_SECRET_ACCESS_KEY=password
       - S3_BUCKET_NAME=sana-report
